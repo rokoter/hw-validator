@@ -1,57 +1,9 @@
-# Hardware Validator - .gitignore
-
-# Test results and logs
 *-test-results-*/
 *.log
 *.txt
 *.tar.gz
 *-smart-report.txt
-*-Report-*.txt
-
-# Temporary files
 *.tmp
 *.swp
 *~
 .DS_Store
-Thumbs.db
-
-# Editor files
-.vscode/
-.idea/
-*.sublime-*
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
-ENV/
-build/
-dist/
-*.egg-info/
-
-# OS-specific
-.Trash-*
-.directory
-.fuse_hidden*
-
-# Personal notes (keep in separate branch)
-NOTES.md
-TODO.md
-PERSONAL_*.md
-
-# Backup files
-*.bak
-*.backup
-*.old
-
-# Large files (test data, ISOs)
-*.iso
-*.img
-
-# But keep example outputs (for documentation)
-!examples/*.txt
-!examples/*.log

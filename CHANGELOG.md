@@ -2,118 +2,98 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [1.0.1] - 2025-01-05
+
+### Fixed
+- **CRITICAL: Added all individual test scripts** - v1.0.0 only contained documentation, not executable scripts
+- Added 20 individual test scripts (01-cpu-check.sh through 51-export-results.sh)
+- All scripts are now ready-to-run without copy-paste from documentation
+
+### What Went Wrong in v1.0.0
+
+**Root Cause:** During initial release preparation, the test scripts were documented in README.md but not extracted as individual executable files. The release package only contained:
+- Documentation (README.md with complete script code blocks)
+- Master runner (00-run-all-tests.sh)
+- But NO individual test scripts (01-*.sh through 51-*.sh)
+
+**Impact:** Users downloading v1.0.0 could not run individual tests without manually copy-pasting code from README.md.
+
+**Resolution:** v1.0.1 now includes all 20 individual test scripts as executable files, making the toolkit immediately usable.
+
+### Added Scripts in v1.0.1
+
+**Hardware Detection:**
+- `01-cpu-check.sh` - CPU detection and configuration
+- `02-memory-check.sh` - Memory detection with ECC support
+- `02b-ecc-stress-test.sh` - Dedicated ECC stress testing (if ECC detected)
+- `03-storage-check.sh` - Storage device detection
+- `04-network-check.sh` - Network controller detection
+- `05-pcie-check.sh` - PCIe topology analysis
+
+**Performance Testing:**
+- `10-cpu-performance.sh` - CPU benchmarking with sysbench
+- `11-memory-bandwidth.sh` - Memory bandwidth testing
+- `12-memory-stress.sh` - Memory stress testing with ECC monitoring
+
+**Storage Health:**
+- `20-ssd-health.sh` - SSD SMART analysis and health check
+- `21-hdd-health.sh` - HDD SMART analysis and health check
+- `22-ssd-performance.sh` - SSD performance benchmarking
+- `23-hdd-performance.sh` - HDD performance testing
+
+**Network Testing:**
+- `30-network-setup.sh` - Network interface configuration
+- `31-network-performance.sh` - Network card testing
+
+**Stress & Reporting:**
+- `40-full-stress.sh` - 60-minute full system stress test
+- `41-temperature-monitor.sh` - Temperature monitoring
+- `50-generate-report.sh` - Professional report generation
+- `51-export-results.sh` - Results export and archival
+
+**Master Runner:**
+- `00-run-all-tests.sh` - Orchestrates all tests with progress reporting
+
+### Changed
+- Updated QUICKSTART.md to reflect availability of individual scripts
+- Improved README.md with clearer script listing
+- Enhanced 00-run-all-tests.sh with better error handling
+
+### Notes
+- All scripts are now executable (`chmod +x` applied)
+- Scripts auto-install required dependencies where possible
+- Full backward compatibility with documentation approach
+
+---
 
 ## [1.0.0] - 2025-01-05
 
 ### Added
 - Initial release of Hardware Validator toolkit
 - HP Z240 SFF Workstation validation suite
-- Complete hardware detection (CPU, Memory, Storage, Network, PCIe)
-- ECC memory detection and stress testing
-- SMART analysis for SSD/HDD with wear-level tracking
-- Intel i350 network card validation
-- 60-minute system stress test
-- Automated report generation
-- Professional test protocol documentation
-- Quick start guide
+- Complete test protocol documentation (380+ lines)
 - Master test runner script (00-run-all-tests.sh)
-
-### Features
-- **Phase 1:** Hardware detection (5 tests, ~5 min)
-- **Phase 2:** Performance testing (3 tests, ~20 min)
-- **Phase 3:** Storage health & performance (4 tests, ~30 min)
-- **Phase 4:** Network validation (2 tests, ~15 min)
-- **Phase 5:** Stress & stability (2 tests, ~60 min)
-- **Phase 6:** Report generation (2 scripts, ~5 min)
-
-### Test Scripts
-- `01-cpu-check.sh` - CPU detection and configuration
-- `02-memory-check.sh` - Memory detection with ECC support
-- `02b-ecc-stress-test.sh` - Dedicated ECC memory testing
-- `03-storage-check.sh` - Storage device detection
-- `04-network-check.sh` - Network controller detection
-- `05-pcie-check.sh` - PCIe topology analysis
-- `10-cpu-performance.sh` - CPU benchmarking
-- `11-memory-bandwidth.sh` - Memory performance testing
-- `12-memory-stress.sh` - Memory stability testing
-- `20-ssd-health.sh` - SSD SMART analysis
-- `21-hdd-health.sh` - HDD SMART analysis
-- `22-ssd-performance.sh` - SSD performance benchmarks
-- `23-hdd-performance.sh` - HDD performance benchmarks
-- `30-network-setup.sh` - Network configuration
-- `31-network-performance.sh` - Network testing
-- `40-full-stress.sh` - 60-minute system stress test
-- `41-temperature-monitor.sh` - Thermal monitoring
-- `50-generate-report.sh` - Professional report generation
-- `51-export-results.sh` - Results export and archival
-
-### Documentation
-- Comprehensive README with project overview
-- Quick Start guide for immediate use
-- Detailed test protocol (380+ lines)
+- ECC memory detection and stress testing
+- SMART analysis for SSD/HDD
+- Professional report generation
 - MIT License
-- AI-generated disclaimer with transparency
-- Contribution guidelines
-- Support information
+- Comprehensive documentation
 
-### Target Hardware
-- HP Z240 SFF Workstation (primary target)
-- HP Z230, Z220 series
-- Dell Precision T3620, T3600 series
-- Generic Intel Xeon E3/E5 workstations
-- Intel Core i5/i7 systems (partial compatibility)
-
-### Known Compatibility
-- ✅ HP Z240 SFF (Intel Xeon E3-1240 v5)
-- ✅ HP i350-T2 network card
-- ✅ ECC and non-ECC DDR4 memory
-- ✅ SATA SSD/HDD
-- ✅ Fedora 38+ Live environments
-- ✅ Ubuntu 22.04+ Live environments
-
-## [Unreleased]
-
-### Planned for v1.1
-- Dell Precision validator
-- BIOS optimization recommendations
-- Real-time latency testing
-- Web-based report viewer
-- Additional workstation models
-
-### Future Considerations
-- GUI application
-- Live monitoring dashboard
-- Remote testing capability
-- Historical trend analysis
-- GPU validation tools
-- Database of known-good configurations
+### Known Issues
+- ⚠️ Individual test scripts (01-51) not included as files
+- Users must copy-paste from README.md (FIXED in v1.0.1)
 
 ---
 
-## Release Notes
+## Release Philosophy
 
-### v1.0.0 - "Foundation Release"
+**v1.0.0** focused on comprehensive documentation with script examples.
 
-This initial release provides a comprehensive hardware validation toolkit specifically designed for refurbished/used HP Z240 workstations being prepared for LinuxCNC CNC controller use.
+**v1.0.1** delivers fully executable toolkit - no copy-paste required!
 
-**Key Highlights:**
-- Complete hardware validation in ~2.5 hours
-- ECC memory support (unique for testing tools)
-- Professional report generation
-- Built with real-world procurement needs in mind
-- Fully open-source and auditable
-
-**Use Cases:**
-- Pre-purchase hardware validation
-- Refurbished equipment acceptance testing
-- System integrator quality assurance
-- Component failure diagnosis
-- Baseline documentation
-
-**Special Thanks:**
-This project was created through collaboration between RoKoTer and Claude (Anthropic AI), demonstrating how AI can accelerate practical tool development while maintaining code quality and reliability.
+Future releases will continue to provide both:
+- Executable scripts for immediate use
+- Documented code blocks for learning and customization
 
 ---
 
