@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2025-01-05
+
+### Added
+- **NEW TOOL: Realtime Stress Tool** - Interactive stress testing for LinuxCNC latency validation
+  - Realtime optimization checker (detects PREEMPT_RT, CPU isolation, etc.)
+  - CPU stress generator (configurable threads)
+  - Disk I/O stress generator (simulates G-code streaming)
+  - Network stress generator (simulates EtherCAT traffic)
+  - 3 predefined profiles (Standard, EtherCAT Heavy, Minimal)
+  - Custom stress test configuration
+  - Integration with optimize-realtime.sh (auto-download option)
+  - Interactive menu-driven interface
+  - Results tracking and reporting
+
+### Purpose
+The Realtime Stress Tool generates realistic CNC machine load during LinuxCNC `latencyhistogram` testing to accurately measure worst-case latency performance. Essential for validating hardware before CNC deployment.
+
+---
+
 ## [1.0.1] - 2025-01-05
 
 ### Fixed
